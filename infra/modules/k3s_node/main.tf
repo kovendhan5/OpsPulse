@@ -29,6 +29,15 @@ resource "aws_security_group" "node" {
     cidr_blocks = ["0.0.0.0/0"]
   }
 
+  # FEATURE: Allow HTTPS so Traefik can terminate TLS if configured later.
+  ingress {
+    description = "HTTPS (Traefik ingress)"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
   ingress {
     description = "Kubernetes API, admin only"
     from_port   = 6443

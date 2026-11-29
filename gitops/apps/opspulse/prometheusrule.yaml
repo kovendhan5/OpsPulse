@@ -13,6 +13,11 @@ spec:
             sum(rate(http_requests_total{namespace="opspulse",status=~"5.."}[5m]))
             /
             sum(rate(http_requests_total{namespace="opspulse"}[5m]))
+        # FEATURE: Record p95 latency as a named metric for dashboards.
+        - record: opspulse:http_latency_p95:5m
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (rate(http_request_duration_seconds_bucket{namespace="opspulse"}[5m])))
         - alert: OpsPulseErrorBudgetBurn
           expr: opspulse:http_error_ratio:rate5m > 0.005
           for: 5m
@@ -20,12 +25,22 @@ spec:
             severity: critical
           annotations:
             summary: "Error ratio above 0.5% (99.5% availability SLO at risk)"
+            description: "Current error ratio is {{ $value | humanizePercentage }}."
         - alert: OpsPulseHighLatencyP95
-          expr: |
-            histogram_quantile(0.95,
-              sum by (le) (rate(http_request_duration_seconds_bucket{namespace="opspulse"}[5m]))) > 0.3
+          expr: opspulse:http_latency_p95:5m > 0.3
           for: 5m
           labels:
             severity: warning
           annotations:
             summary: "p95 latency above 300 ms"
+            description: "Current p95 latency is {{ $value | humanizeDuration }}."
+        # FEATURE: Alert when there is zero traffic (canary analysis is unreliable without it).
+        - alert: OpsPulseNoTraffic
+          expr: |
+            absent(rate(http_requests_total{namespace="opspulse"}[5m])) == 1
+            or sum(rate(http_requests_total{namespace="opspulse"}[5m])) == 0
+          for: 10m
+          labels:
+            severity: info
+          annotations:
+            summary: "No traffic to OpsPulse for 10 minutes — canary analysis will be unreliable"

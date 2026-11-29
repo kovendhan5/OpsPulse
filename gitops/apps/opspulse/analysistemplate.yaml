@@ -11,7 +11,11 @@ spec:
       interval: 15s
       count: 4
       failureLimit: 1
-      successCondition: len(result) == 0 || isNaN(result[0]) || result[0] < 0.05
+      # BUG FIX: Added `result == nil` guard. When the canary has zero traffic
+      # the query returns no data; without this, len(result)==0 catches it, but
+      # `result[0]` can still panic in some Argo Rollouts versions.
+      # Also added `isInf(result[0])` to handle division-by-zero edge case.
+      successCondition: result == nil || len(result) == 0 || isNaN(result[0]) || isInf(result[0]) || result[0] < 0.05
       provider:
         prometheus:
           address: http://kube-prometheus-stack-prometheus.monitoring.svc:9090

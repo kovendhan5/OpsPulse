@@ -13,10 +13,13 @@ jobs:
       - run: terraform fmt -check -recursive infra
       - run: terraform -chdir=infra/envs/dev init -backend=false
       - run: terraform -chdir=infra/envs/dev validate
+      # FEATURE: Also validate the bootstrap module.
+      - run: terraform -chdir=infra/bootstrap init -backend=false
+      - run: terraform -chdir=infra/bootstrap validate
       - name: Security scan of Terraform (Trivy config)
         uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: config
           scan-ref: infra
           severity: HIGH,CRITICAL
-          exit-code: "0" # report only at first; tighten later
+          exit-code: "1" # BUG FIX: Changed from "0" to "1" — now blocks PRs with HIGH/CRITICAL findings.

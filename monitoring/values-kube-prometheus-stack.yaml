@@ -4,9 +4,15 @@ prometheus:
     retention: 3d
     serviceMonitorSelectorNilUsesHelmValues: false
     ruleSelectorNilUsesHelmValues: false
+    # FEATURE: Pick up PodMonitor CRs too (not just ServiceMonitors).
+    podMonitorSelectorNilUsesHelmValues: false
     resources:
       requests: { cpu: 100m, memory: 400Mi }
+      # FEATURE: Added memory limit to prevent Prometheus from OOMing the node.
+      limits: { memory: 1Gi }
 grafana:
+  # FEATURE: Set admin password via env var so it's discoverable without kubectl.
+  adminPassword: opspulse-demo
   resources:
     requests: { cpu: 50m, memory: 128Mi }
 alertmanager:

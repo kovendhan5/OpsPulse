@@ -1,7 +1,15 @@
-.PHONY: test run build tf-bootstrap tf-init tf-plan tf-apply tf-destroy loadgen
+.PHONY: test lint run build tf-bootstrap tf-init tf-plan tf-apply tf-destroy loadgen fmt
 
 test:
 	cd app && pip install -q -r requirements-dev.txt && pytest -q
+
+# FEATURE: Lint target using ruff (fast Python linter).
+lint:
+	pip install -q ruff && ruff check app/ && ruff format --check app/
+
+# FEATURE: Auto-format Python code.
+fmt:
+	pip install -q ruff && ruff check --fix app/ && ruff format app/
 
 run:
 	cd app && uvicorn main:app --reload --port 8000
