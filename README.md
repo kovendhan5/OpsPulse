@@ -9,11 +9,11 @@ It demonstrates the full path from a commit to a monitored, self-protecting rele
 ```mermaid
 flowchart LR
   Dev[Developer] -->|git push| GH[GitHub]
-  GH --> CI[GitHub Actions: test, build, Trivy scan]
+  GH --> CI["GitHub Actions: test, lint, build, Trivy scan"]
   CI -->|OIDC, push image| ECR[(Amazon ECR)]
   CI -->|commit new image tag| GH
   GH -->|watched by| Argo[Argo CD]
-  subgraph AWS [AWS - provisioned by Terraform]
+  subgraph AWS ["AWS - provisioned by Terraform"]
     ECR --> K3s[k3s on EC2]
     Argo --> K3s
     K3s --> Roll[Argo Rollouts canary]
@@ -34,18 +34,37 @@ flowchart LR
 | `infra/envs/dev/` | Dev environment and GitHub OIDC role |
 | `gitops/` | Argo CD application and Kubernetes manifests |
 | `monitoring/` | Prometheus/Grafana Helm values |
-| `.github/workflows/` | CI pipeline and Terraform checks |
+| `.github/workflows/` | CI pipeline (test + lint + build) and Terraform checks |
+| `scripts/` | Platform installer and load generator |
 | `docs/` | PRD, build guide, interview story |
 
+## API endpoints
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/health` | Health check (returns version) |
+| `GET` | `/metrics` | Prometheus metrics |
+| `GET` | `/orders` | List all orders |
+| `POST` | `/orders` | Create order (`{"item": "...", "quantity": N}`) |
+| `GET` | `/orders/{id}` | Get order by ID |
+| `DELETE` | `/orders/{id}` | Delete order by ID |
+
 ## Quick start
-1. `make test` runs the unit tests locally.
-2. Follow `docs/BUILD_GUIDE.md` week by week. Start with `make tf-bootstrap`.
-3. Demo: set `FAIL_RATE` to `"0.5"` in `gitops/apps/opspulse/rollout.yaml`, push, run `scripts/loadgen.sh`, and watch the canary abort.
-4. Clean up: `make tf-destroy` (important for cost).
+1. `make test` runs the 15 unit tests locally.
+2. `make lint` checks code style with ruff.
+3. Follow `docs/BUILD_GUIDE.md` week by week. Start with `make tf-bootstrap`.
+4. Demo: set `FAIL_RATE` to `"0.5"` in `gitops/apps/opspulse/rollout.yaml`, push, run `scripts/loadgen.sh`, and watch the canary abort.
+5. Clean up: `make tf-destroy` (important for cost).
 
 ## Reliability targets (SLOs)
 99.5% availability and p95 latency under 300 ms, measured by Prometheus and alerted on.
 
+## Security posture
+- GitHub OIDC → AWS (no long-lived keys)
+- Trivy blocks images with fixable HIGH/CRITICAL CVEs
+- Non-root container with read-only root filesystem
+- IMDSv2 required (no v1 token theft)
+- Least-privilege IAM for both CI and the EC2 node
+- Encrypted EBS and S3 state bucket
+
 ## Known trade-offs
 Single-node k3s (not highly available) and public subnets without NAT keep the cost low. A production version would use multi-AZ EKS and private subnets.
-

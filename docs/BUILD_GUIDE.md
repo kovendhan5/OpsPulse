@@ -57,10 +57,12 @@ Work in small steps, commit after each one, and write what you learned in your R
 5. Run `make tf-destroy` and confirm no resources remain in the AWS console.
 
 ## Troubleshooting checklist
-- Pods in `ImagePullBackOff`: check the `ecr-pull` secret exists in the `opspulse` namespace and the image tag exists in ECR.
-- Argo CD says `OutOfSync` for the ServiceMonitor: install the monitoring stack first (CRDs must exist).
-- Canary always passes: there is no traffic, so start `loadgen.sh`.
+- Pods in `ImagePullBackOff`: check the `ecr-pull` secret exists in the `opspulse` namespace and the image tag exists in ECR. Try `kubectl -n opspulse get secret ecr-pull`.
+- Argo CD says `OutOfSync` for the ServiceMonitor: install the monitoring stack first (CRDs must exist). The `install-platform.sh` script now uses `--wait` to prevent this.
+- Canary always passes: there is no traffic, so start `loadgen.sh`. The new `OpsPulseNoTraffic` alert will remind you.
 - Node out of memory: use `t3.medium` or larger.
+- `user_data.sh` failed: check `/var/log/user-data.log` on the node via SSM.
+- CI `git push` fails with "non-fast-forward": this is now fixed with `git pull --rebase` before push.
 
 ## Resume bullets 
 - Built a GitOps delivery platform on AWS using Terraform, GitHub Actions, Argo CD and Argo Rollouts, cutting commit-to-production time to ___ minutes with automated canary rollback in under ___ minutes.

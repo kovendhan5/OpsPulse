@@ -15,8 +15,9 @@
 | Terraform | Creates VPC, ECR, node, IAM | Modules + remote state | Repeatable, reviewable, idempotent |
 | GitHub OIDC | CI logs in to AWS | Role trusted for one repo and branch | No long-lived keys to leak |
 | Trivy | Scans images | Fails build on fixable HIGH/CRITICAL | Shift security left |
+| Ruff | Lints Python code | Runs in parallel with tests in CI | Catch code style issues early |
 | Argo CD | Deploys from Git | Watches `gitops/`, self-heal on | Git is the source of truth; fixes drift |
-| Argo Rollouts | Canary release | 25%, 50%, 100% with analysis | Limits blast radius |
+| Argo Rollouts | Canary release | 25%, 50%, 100% with analysis at 25% and 50% | Limits blast radius |
 | Prometheus | Metrics and rules | Scrapes `/metrics` | Evidence for decisions and alerts |
 
 ## Questions to practise (answer aloud, 60 seconds each)
