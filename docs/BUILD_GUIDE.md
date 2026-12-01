@@ -2,6 +2,8 @@
 
 Work in small steps, commit after each one, and write what you learned in your README. Prompts below are for GitHub Copilot or Claude. Always read and understand generated code before using it, because interviewers will ask "why".
 
+> **Looking for the full command-by-command deployment guide?** See [`RUN_PROCEDURE.md`](RUN_PROCEDURE.md).
+
 ## Before you start
 - AWS account with an **AWS Budget alert** (for example, a small monthly limit).
 - Installed: Git, Docker, Terraform 1.6+, AWS CLI v2, Python 3.12.

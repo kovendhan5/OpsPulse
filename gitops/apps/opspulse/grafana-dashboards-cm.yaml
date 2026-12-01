@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: opspulse-grafana-dashboards
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  opspulse-slo.json: |
+    # This file is auto-mounted by the Grafana sidecar.
+    # Import monitoring/grafana-dashboard-opspulse.json manually if the sidecar is not enabled.

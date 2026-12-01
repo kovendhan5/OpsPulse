@@ -13,6 +13,21 @@ prometheus:
 grafana:
   # FEATURE: Set admin password via env var so it's discoverable without kubectl.
   adminPassword: opspulse-demo
+  # FEATURE: Auto-provision the OpsPulse SLO dashboard from JSON.
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: opspulse
+          orgId: 1
+          folder: OpsPulse
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards/opspulse
+  dashboardsConfigMaps:
+    opspulse: opspulse-grafana-dashboards
   resources:
     requests: { cpu: 50m, memory: 128Mi }
 alertmanager:

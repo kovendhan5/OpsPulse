@@ -36,7 +36,7 @@ flowchart LR
 | `monitoring/` | Prometheus/Grafana Helm values |
 | `.github/workflows/` | CI pipeline (test + lint + build) and Terraform checks |
 | `scripts/` | Platform installer and load generator |
-| `docs/` | PRD, build guide, interview story |
+| `docs/` | PRD, build guide, run procedure, interview story |
 
 ## API endpoints
 | Method | Path | Description |
@@ -51,9 +51,10 @@ flowchart LR
 ## Quick start
 1. `make test` runs the 15 unit tests locally.
 2. `make lint` checks code style with ruff.
-3. Follow `docs/BUILD_GUIDE.md` week by week. Start with `make tf-bootstrap`.
-4. Demo: set `FAIL_RATE` to `"0.5"` in `gitops/apps/opspulse/rollout.yaml`, push, run `scripts/loadgen.sh`, and watch the canary abort.
-5. Clean up: `make tf-destroy` (important for cost).
+3. **Full deployment:** Follow [`docs/RUN_PROCEDURE.md`](docs/RUN_PROCEDURE.md) for a detailed step-by-step guide covering every command.
+4. **Learning path:** Follow [`docs/BUILD_GUIDE.md`](docs/BUILD_GUIDE.md) week by week.
+5. Demo: set `FAIL_RATE` to `"0.5"` in `gitops/apps/opspulse/rollout.yaml`, push, run `scripts/loadgen.sh`, and watch the canary abort.
+6. Clean up: `make tf-destroy` (important for cost).
 
 ## Reliability targets (SLOs)
 99.5% availability and p95 latency under 300 ms, measured by Prometheus and alerted on.

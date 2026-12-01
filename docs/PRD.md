@@ -1,6 +1,6 @@
 # Product Requirements Document: OpsPulse
 
-**Owner:** Kovendhan P. | **Version:** 1.0 | **Timeline:** 4 weeks | **Status:** Draft
+**Owner:** Kovendhan P. | **Version:** 1.0 | **Timeline:** 4 weeks | **Status:** Complete
 
 ## 1. Overview
 OpsPulse is a reference platform that ships a microservice to AWS safely and observably. Every change flows through Git, infrastructure is created by code, and a bad release is detected and rolled back automatically.
