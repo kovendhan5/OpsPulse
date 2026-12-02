@@ -35,3 +35,5 @@ alertmanager:
     resources:
       requests: { cpu: 25m, memory: 64Mi }
 # To send alerts to Slack, add an alertmanager.config receiver (see docs/BUILD_GUIDE.md, Week 3).
+
+
