@@ -6,9 +6,6 @@ This guide walks you through every command to take OpsPulse from a fresh clone t
 
 ## Prerequisites
 
-
-
-
 ### Tools to install on your local machine
 
 | Tool | Minimum version | Install command / link |
